@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Poker Trainer</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,6 +11,7 @@
 <meta name="application-name" content="Poker Trainer">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#0d0f14">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231f2636'/><stop offset='1' stop-color='%23090b10'/></linearGradient><radialGradient id='r' cx='.5' cy='.45' r='.6'><stop offset='0' stop-color='%23f5b94a' stop-opacity='.28'/><stop offset='1' stop-color='%23f5b94a' stop-opacity='0'/></radialGradient></defs><rect width='512' height='512' fill='url(%23g)'/><rect width='512' height='512' fill='url(%23r)'/><g transform='translate(186 244) rotate(-14)'><rect x='-88' y='-124' width='176' height='248' rx='24' fill='%23f4f6fb'/><path transform='scale(1.2)' fill='%23e0343b' d='M0 40C-60 0-50-50-22-50C-8-50 0-38 0-30C0-38 8-50 22-50C50-50 60 0 0 40Z'/></g><g transform='translate(296 236) rotate(11)'><rect x='-88' y='-124' width='176' height='248' rx='24' fill='%23f4f6fb' stroke='%23d5dae6' stroke-width='3'/><path transform='scale(1.2)' fill='%232a2e37' d='M0-48C-60-2-52 40-22 36C-14 35-8 30-6 26C-6 40-10 50-18 54L18 54C10 50 6 40 6 26C8 30 14 35 22 36C52 40 60-2 0-48Z'/></g><g transform='translate(366 392)'><circle r='88' fill='%23f5b94a'/><circle r='66' fill='none' stroke='%23fff' stroke-width='16' stroke-dasharray='30 17'/><circle r='44' fill='%23c78a1f'/><circle r='30' fill='none' stroke='%23fff3cf' stroke-width='4'/></g></svg>">
 <style>
 :root{--bg:#0d0f14;--panel:#161a22;--panel2:#1d222c;--line:#272d3a;--txt:#e8ecf3;--mut:#8792a6;--acc:#f5b94a;--fold:#4a7bd6;--call:#3fae6a;--raise:#e8564a;--ok:#1f9d55;--bad:#d23b34;--felt:#123a33;--felt2:#0e2c27;
@@ -19,7 +20,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;touch-action:manipulation;overscroll-behavior:none;max-width:100%}
 button,select{font:inherit;color:inherit;border:0;background:none;touch-action:manipulation;cursor:pointer}
-.app{height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto;width:100%}
+.app{height:100%;display:flex;flex-direction:column;max-width:1400px;margin:0 auto;width:100%}
 .view{display:none;flex:1;min-height:0;flex-direction:column}
 .view.on{display:flex}
 .params{padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
@@ -115,6 +116,25 @@ select{width:100%;height:38px;border-radius:10px;background:var(--panel2);border
 .weak{font-size:13px;color:var(--mut);margin-top:8px}.weak b{color:var(--bad)}
 .reset{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);color:var(--mut);font-weight:600}
 .reset.arm{background:var(--bad);border-color:var(--bad);color:#fff}
+.sheet{max-height:92vh;overflow-y:auto}
+.fset{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.fset.two{grid-template-columns:1fr 1fr}
+.fset label{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:3px}
+.fnote{font-size:11px;color:var(--mut);margin:8px 0 0;line-height:1.4}
+@media (min-width:900px),(orientation:landscape) and (max-height:520px){
+ #v-train.on,#v-play.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);grid-template-rows:auto auto auto auto auto auto 1fr;column-gap:12px}
+ .params{grid-column:1/-1}
+ .tbl{grid-column:1;grid-row:2/8;margin:8px 0 8px 10px;min-height:0}
+ .situ,.hero-zone,.actions,.next,.rz{grid-column:2}
+ .situ{margin-top:8px}
+}
+@media (min-width:900px){
+ .card{width:96px;height:132px}.card b{font-size:50px}.card i{font-size:46px}
+ .seat{width:80px;padding:6px 0 7px}.seat .nm{font-size:13px}.seat .st{font-size:15px}
+ .act{height:64px;font-size:18px}.pot span{font-size:20px}.bet{font-size:13px}
+ .scroll{max-width:900px;margin:0 auto;width:100%}
+ .modal{align-items:center}.sheet{border-radius:18px;max-width:560px}
+}
+@media (max-height:520px){.view{overflow-y:auto}.params{padding:4px 10px}.gear{width:34px;height:34px}.situ{min-height:28px;margin-top:4px;padding:3px 8px;font-size:11px}.next{height:34px;margin:4px 10px}nav button{padding:3px 0 2px;font-size:10px;gap:1px}nav button svg{width:18px;height:18px}.act small{display:none}.card{width:50px;height:70px}.card b{font-size:24px}.card i{font-size:22px}.act{height:42px}.hname{margin-top:3px}.hero-zone{padding:2px 0}}
 </style>
 </head>
 <body>
@@ -144,10 +164,20 @@ select{width:100%;height:38px;border-radius:10px;background:var(--panel2);border
       <div class="cap" id="cap"></div>
     </div>
   </section>
+    <section class="view" id="v-play">
+    <div class="params"><div class="chips" id="pSum"></div><button class="gear" id="pHist" aria-label="История раздач" style="font-size:18px">🕘</button><button class="gear" id="pGear" aria-label="Настройки игры">⚙</button></div>
+    <div class="tbl" id="pTbl"></div>
+    <div class="situ" id="pSitu"></div>
+    <div class="hero-zone"><div class="cards" id="pCards"></div></div>
+    <div class="rz" id="pRz"></div>
+    <div class="actions" id="pActs"></div>
+    <button class="next" id="pNext">Следующая раздача</button>
+  </section>
   <section class="view" id="v-stats"><div class="scroll" id="statsBody"></div></section>
   <nav id="nav">
     <button data-v="train" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="15" rx="2" transform="rotate(-10 9 13)"/><rect x="9" y="3" width="12" height="15" rx="2" transform="rotate(8 15 10)"/></svg>Тренировка</button>
     <button data-v="charts"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Чарты</button>
+    <button data-v="play"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg>Боты</button>
     <button data-v="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Статистика</button>
   </nav>
 </div>
@@ -159,8 +189,16 @@ select{width:100%;height:38px;border-radius:10px;background:var(--panel2);border
   <div class="mh"><div><b>Фильтр тренировки</b><small>Какие споты и позиции выпадают</small></div><button id="fX" aria-label="Закрыть">✕</button></div>
   <div class="fl" style="margin-top:0">Спот</div><div id="fOpts"></div>
   <div class="fl">Позиция героя</div><div class="pcs" id="fPos"></div>
+  <div class="fl">Размеры</div>
+  <div class="fset two"><div><label>Open Raise, bb</label><select id="sOsz"></select></div><div><label>3-бет с BB, bb</label><select id="sB3"></select></div></div>
+  <div class="fl">Частота ситуаций (режим «Все споты»)</div>
+  <div class="fset"><div><label>Open</label><select id="wOpen"></select></div><div><label>3-Bet</label><select id="wBet3"></select></div><div><label>Push</label><select id="wPush"></select></div></div>
+  <p class="fnote">Размеры меняют ставки, банк и подписи. Чарты в приложении рассчитаны на open 2.5bb / 3-бет 10bb и не пересчитываются.</p>
   <button class="done-btn" id="fDone">Готово</button>
 </div></div>
+<script src="engine.js"></script>
+<script src="bots.js"></script>
+<script src="history.js"></script>
 <script>
 /* ============ ДИАПАЗОНЫ (редактируйте вручную) ============
    Нотация: "AA", "AKs", "AKo"; "77+" = 77..AA; "ATs+" = ATs..AKs; "KJo+" = KJo..KQo;
@@ -205,7 +243,7 @@ var LBL={fold:'Fold',call:'Call',raise:'Raise'};
 var st={fmt:'cash',sit:'open',deal:null,done:false};
 /* ---------- хранилище ---------- */
 function defS(){var p={};POS.forEach(function(x){p[x]=[0,0]});return{hands:0,ok:0,bad:0,st:0,best:0,ps:p,act:{fold:0,call:0,raise:0}}}
-var S=defS(),F={spot:'all',pos:null};
+var S=defS(),F={spot:'all',pos:null,osz:2.5,b3:10,w:{open:1,bet3:1,push:1}};
 try{
   var r3=localStorage.getItem('pt_stats3');
   if(r3)S=Object.assign(defS(),JSON.parse(r3));
@@ -254,12 +292,21 @@ function matrix(map,cur){
 function legend(sit){return '<span><i style="background:#c8453c"></i>'+(sit==='push'?'Push':'Raise')+'</span>'+(sit==='bet3'?'<span><i style="background:#2f9e5b"></i>Call</span>':'')+'<span><i style="background:#262c38"></i>Fold</span>'}
 /* ---------- раздача ---------- */
 function posValid(spot){return spot==='bet3'?[5]:spot==='all'?[0,1,2,3,4,5]:[0,1,2,3,4]}
+function pickSpot(sp){
+  if(F.spot!=='all'||sp.length<2)return sp[rnd(sp.length)];
+  var w=Object.assign({open:1,bet3:1,push:1},F.w),t=0,i;
+  sp.forEach(function(x){t+=+w[x]||0});
+  if(t<=0)return sp[rnd(sp.length)];
+  var r=Math.random()*t;
+  for(i=0;i<sp.length;i++){r-=+w[sp[i]]||0;if(r<0)return sp[i]}
+  return sp[sp.length-1];
+}
 function newDeal(){
   var a=rnd(52),b;do{b=rnd(52)}while(b===a);
   var c=[[Math.floor(a/4),a%4],[Math.floor(b/4),b%4]];
   var spots=F.spot==='all'?['open','bet3','push']:[F.spot];
   if(F.pos!==null){var fs=spots.filter(function(s){return posValid(s).indexOf(F.pos)>=0});if(fs.length)spots=fs}
-  var sit=spots[rnd(spots.length)],vp=posValid(sit);
+  var sit=pickSpot(spots),vp=posValid(sit);
   var hero=(F.pos!==null&&vp.indexOf(F.pos)>=0)?F.pos:vp[rnd(vp.length)];
   st.sit=sit;st.fmt=sit==='push'?'mtt':'cash';
   var stack=st.fmt==='cash'?100:15,bets=[0,0,0,0,0,0],out=[0,0,0,0,0,0],vil=-1,size,call,note,key=POS[hero],i;
@@ -267,13 +314,13 @@ function newDeal(){
   if(sit==='bet3'){
     vil=[2,3][rnd(2)];key=POS[vil];
     for(i=0;i<6;i++)if(i!==hero&&i!==vil)out[i]=1;
-    bets[vil]=2.5;size=10;call=2.5-bets[hero];
-    note='<span><b>'+key+'</b> открыл <b>2.5bb</b> · вы на BB: 3-бет, колл или фолд</span>';
+    bets[vil]=F.osz;size=F.b3;call=F.osz-bets[hero];
+    note='<span><b>'+key+'</b> открыл <b>'+fmt(F.osz)+'bb</b> · вы на BB: 3-бет, колл или фолд</span>';
   }else{
     for(i=0;i<hero;i++)out[i]=1;
     call=1-bets[hero];
     if(sit==='push'){size=stack;note='<span>Фолд до вас · стек <b>'+stack+'bb</b> · пуш или фолд</span>'}
-    else{size=hero===4?3:2.5;note='<span>Фолд до вас · откройте рейзом <b>'+fmt(size)+'bb</b> или фолдните</span>'}
+    else{size=hero===4?F.osz+.5:F.osz;note='<span>Фолд до вас · откройте рейзом <b>'+fmt(size)+'bb</b> или фолдните</span>'}
   }
   var h=handName(c),correct=chartMap(st.fmt,sit,key)[h]||'fold';
   st.deal={hero:hero,bets:bets,out:out,vil:vil,stack:stack,c:c,call:call,size:size,note:note,key:key,h:h,correct:correct};
@@ -305,7 +352,7 @@ function why(d,x){
   var h=d.h,p=POS[d.hero];
   if(st.sit==='open')return x==='raise'?h+' на '+p+' входит в стандартный диапазон опен-рейза '+fmt(d.size)+'bb':h+' с '+p+' в 6-max слишком слаба для открытия';
   if(st.sit==='push')return x==='raise'?h+' на '+p+' входит в диапазон пуша 15bb':h+' с '+p+' слишком слаба для пуша 15bb';
-  return x==='raise'?h+' на BB против '+d.key+' — 3-бет до 10bb':x==='call'?h+' на BB против '+d.key+' — стандартный колл':h+' слишком слаба для защиты BB против '+d.key;
+  return x==='raise'?h+' на BB против '+d.key+' — 3-бет до '+fmt(d.size)+'bb':x==='call'?h+' на BB против '+d.key+' — стандартный колл':h+' слишком слаба для защиты BB против '+d.key;
 }
 $('#acts').addEventListener('click',function(e){
   var b=e.target.closest('.act');if(!b||st.done)return;
@@ -338,7 +385,18 @@ function drawF(){
     var on=(o[0]===''&&F.pos===null)||(o[0]!==''&&+o[0]===F.pos),dis=o[0]!==''&&vp.indexOf(+o[0])<0;
     return'<button class="pc'+(on?' on':'')+(dis?' dis':'')+'" data-p="'+o[0]+'">'+o[1]+'</button>'}).join('');
 }
-$('#gear').onclick=function(){drawF();$('#fmodal').classList.add('on')};
+function fillSel(id,vals,cur){$(id).innerHTML=vals.map(function(v){return'<option value="'+v+'"'+(+v===+cur?' selected':'')+'>'+v+'</option>'}).join('')}
+function drawS(){
+  var w=Object.assign({open:1,bet3:1,push:1},F.w);
+  fillSel('#sOsz',[2,2.2,2.5,3,3.5],F.osz);fillSel('#sB3',[8,9,10,11,12],F.b3);
+  fillSel('#wOpen',[0,1,2,3,4,5],w.open);fillSel('#wBet3',[0,1,2,3,4,5],w.bet3);fillSel('#wPush',[0,1,2,3,4,5],w.push);
+}
+$('#fmodal').addEventListener('change',function(e){
+  var i=e.target.id;if(!i)return;var v=+e.target.value;F.w=Object.assign({open:1,bet3:1,push:1},F.w);
+  if(i==='sOsz')F.osz=v;else if(i==='sB3')F.b3=v;else if(i==='wOpen')F.w.open=v;else if(i==='wBet3')F.w.bet3=v;else if(i==='wPush')F.w.push=v;
+  saveF();
+});
+$('#gear').onclick=function(){drawF();drawS();$('#fmodal').classList.add('on')};
 function closeF(){$('#fmodal').classList.remove('on');newDeal()}
 $('#fX').onclick=closeF;$('#fDone').onclick=closeF;
 $('#fmodal').addEventListener('click',function(e){
@@ -393,7 +451,7 @@ $('#nav').addEventListener('click',function(e){
   armed=false;if(b.dataset.v==='stats')drawStats();if(b.dataset.v==='charts')drawChart();
 });
 /* ---------- без зума ---------- */
-['gesturestart','gesturechange','gestureend'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault()})});
+
 var lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-lt<350&&e.target.tagName!=='SELECT')e.preventDefault();lt=n},{passive:false});
 /* ---------- PWA: PNG-иконка из SVG (iOS не берёт SVG для apple-touch-icon) + манифест ---------- */
 try{
@@ -402,14 +460,13 @@ try{
     var cv2=document.createElement('canvas');cv2.width=cv2.height=180;cv2.getContext('2d').drawImage(im,0,0,180,180);
     var png=cv2.toDataURL('image/png');lk.href=png;
     var ic=document.createElement('link');ic.rel='icon';ic.href=png;document.head.appendChild(ic);
-    var mf=document.createElement('link');mf.rel='manifest';
-    mf.href=URL.createObjectURL(new Blob([JSON.stringify({name:'Poker Trainer',short_name:'Poker',display:'standalone',orientation:'portrait',background_color:'#0d0f14',theme_color:'#0d0f14',start_url:location.href,icons:[{src:png,sizes:'180x180',type:'image/png'}]})],{type:'application/manifest+json'}));
-    document.head.appendChild(mf);
   }catch(e){}};
   im.src=lk.href;
 }catch(e){}
 drawChart();newDeal();
+try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})}catch(e){}
 })();
 </script>
+<script src="play.js"></script>
 </body>
 </html>
